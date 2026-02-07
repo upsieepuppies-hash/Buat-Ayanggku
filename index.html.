@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6 Tahun Kita - Di Akhir Perang</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        :root { --accent: #ffb7b2; --white: #ffffff; }
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #0a0a0a; font-family: 'Quicksand', sans-serif; }
+        
+        /* Background Galaksi Bergerak */
+        #bg { position: fixed; width: 100%; height: 100%; background: radial-gradient(circle at center, #2c1a1a 0%, #000000 100%); z-index: 1; }
+
+        /* Layar Pembuka (Aesthetic White) */
+        #overlay {
+            position: fixed; width: 100%; height: 100%; background: #fff; z-index: 2000;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; transition: 2s ease-in-out;
+        }
+        .start-btn {
+            padding: 18px 45px; border: 2px solid #7a635a; background: none;
+            color: #7a635a; font-weight: bold; cursor: pointer; border-radius: 50px;
+            font-size: 1.1rem; transition: 0.5s; letter-spacing: 2px;
+        }
+        .start-btn:hover { background: #7a635a; color: white; box-shadow: 0 0 20px rgba(122,99,90,0.4); }
+
+        /* Main View */
+        .container {
+            position: relative; z-index: 100; height: 100vh;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            opacity: 0; transition: 3s; text-align: center;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(12px);
+            padding: 40px 25px; border-radius: 30px; border: 1px solid rgba(255,255,255,0.1);
+            width: 85%; max-width: 420px; box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+        }
+        h1 { font-family: 'Dancing Script', cursive; font-size: 3.5rem; color: var(--accent); margin: 0; text-shadow: 0 0 20px rgba(255,183,178,0.5); }
+        .msg { font-size: 1.15rem; line-height: 1.8; color: #f0f0f0; margin: 25px 0; min-height: 160px; font-weight: 300; }
+
+        /* Partikel Jatuh (Rame) */
+        .leaf { position: fixed; top: -10%; pointer-events: none; animation: fall linear forwards; z-index: 50; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+        /* Visualizer Musik */
+        .viz { display: flex; align-items: flex-end; gap: 5px; height: 45px; justify-content: center; margin-top: 20px; }
+        .bar { width: 4px; background: var(--accent); border-radius: 10px; animation: wave 0.7s infinite ease-in-out alternate; }
+        @keyframes wave { from { height: 5px; } to { height: 35px; } }
+    </style>
+</head>
+<body>
+
+    <div id="overlay">
+        <p style="letter-spacing: 4px; color: #7a635a; font-size: 0.8rem; margin-bottom: 10px;">6 TAHUN PERJALANAN</p>
+        <h2 style="font-family: 'Dancing Script'; font-size: 2.5rem; color: #7a635a; margin: 0 0 30px 0;">Di Akhir Perang...</h2>
+        <button class="start-btn" onclick="startApp()">LIHAT PESAN</button>
+    </div>
+
+    <div id="bg"></div>
+
+    <div class="container" id="main">
+        <div class="glass">
+            <h1>Untuk Sayangku</h1>
+            <div id="text" class="msg"></div>
+            <div class="viz">
+                <div class="bar" style="animation-delay: 0.1s"></div>
+                <div class="bar" style="animation-delay: 0.4s"></div>
+                <div class="bar" style="animation-delay: 0.2s"></div>
+                <div class="bar" style="animation-delay: 0.6s"></div>
+                <div class="bar" style="animation-delay: 0.3s"></div>
+            </div>
+        </div>
+        <p style="color: var(--accent); margin-top: 40px; font-size: 0.8rem; letter-spacing: 4px; opacity: 0.8;">2019 - FOREVER</p>
+    </div>
+
+    <audio id="lagu" loop>
+        <source src="https://files.catbox.moe/cb4xqb.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const kata = [
+            "Terima kasih sudah bertahan sejauh ini...",
+            "6 tahun melewati banyak badai dan perang,",
+            "tapi kamu adalah rumah yang paling tenang.",
+            "terimakasih sudah bertahan...",
+            "Di akhir perang nanti,",
+            "aku akan selalu memilih pulang ke arahmu.",
+            "I love you more than words can say. ❤️"
+        ];
+
+        let l = 0; let c = 0;
+
+        function startApp() {
+            document.getElementById('overlay').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('overlay').style.display = 'none';
+                document.getElementById('main').style.opacity = '1';
+                
+                // Muter lagu Nadin
+                const audio = document.getElementById('lagu');
+                audio.play();
+                
+                typeText();
+            }, 1500);
+            
+            // Efek Kelopak Bunga Rame
+            setInterval(makeLeaf, 150);
+        }
+
+        function typeText() {
+            if (l < kata.length) {
+                let line = kata[l];
+                if (c < line.length) {
+                    document.getElementById('text').innerHTML += line.charAt(c);
+                    c++;
+                    setTimeout(typeText, 70);
+                } else {
+                    document.getElementById('text').innerHTML += "<br>";
+                    c = 0; l++;
+                    setTimeout(typeText, 1200);
+                }
+            }
+        }
+
+        function makeLeaf() {
+            const e = document.createElement('div');
+            e.classList.add('leaf');
+            e.innerHTML = ['🌸', '✨', '❤️', '💖', '☁️'][Math.floor(Math.random() * 5)];
+            e.style.left = Math.random() * 100 + "vw";
+            e.style.fontSize = (Math.random() * 20 + 15) + "px";
+            e.style.animationDuration = (Math.random() * 3 + 2) + "s";
+            document.body.appendChild(e);
+            setTimeout(() => e.remove(), 5000);
+        }
+    </script>
+</body>
+</html>
